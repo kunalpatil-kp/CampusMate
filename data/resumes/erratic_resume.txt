@@ -1,0 +1,8 @@
+      
+   Candidate Name:       Aarav       Sharma   
+      
+   Education:   Computer   Science   Engineering   
+   
+   SKILLS:
+   Java   ,   Python   ,   SQL   ,   Algorithms   
+      

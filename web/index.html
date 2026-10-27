@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMate — Student & Course Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts for crisp college-project typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Dark Blue Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">🎓</div>
+                    <div class="brand-text">
+                        <h1>CampusMate</h1>
+                        <span class="sub-badge">Core Java Edition</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <div class="nav-group-title">CORE MODULES</div>
+                <button class="nav-btn active" data-page="page-dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">1. Dashboard</span>
+                </button>
+                <button class="nav-btn" data-page="page-students">
+                    <span class="nav-icon">👨‍🎓</span>
+                    <span class="nav-text">2. Students</span>
+                </button>
+                <button class="nav-btn" data-page="page-courses">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">3. Courses</span>
+                </button>
+
+                <div class="nav-group-title">OOP & UTILITIES</div>
+                <button class="nav-btn" data-page="page-calculator">
+                    <span class="nav-icon">🧮</span>
+                    <span class="nav-text">4. Scientific Calculator</span>
+                </button>
+                <button class="nav-btn" data-page="page-devices">
+                    <span class="nav-icon">💡</span>
+                    <span class="nav-text">5. Smart Devices</span>
+                </button>
+
+                <div class="nav-group-title">CONCURRENCY & LAB EXPERIMENTS</div>
+                <button class="nav-btn" data-page="page-multithreading">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-text">6. Multithreading</span>
+                </button>
+                <button class="nav-btn" data-page="page-reservation">
+                    <span class="nav-icon">🚆</span>
+                    <span class="nav-text">7. Train Reservation</span>
+                </button>
+                <button class="nav-btn" data-page="page-collections">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">8. Collections</span>
+                </button>
+                <button class="nav-btn" data-page="page-exceptions">
+                    <span class="nav-icon">🛡️</span>
+                    <span class="nav-text">9. Exception Handling</span>
+                </button>
+                <button class="nav-btn" data-page="page-streams">
+                    <span class="nav-icon">🌊</span>
+                    <span class="nav-text">10. Stream API</span>
+                </button>
+                <button class="nav-btn" data-page="page-resume">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-text">11. Resume Processor</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="student-info-box">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">Client Preview Ready</span>
+                    </div>
+                    <small>11/11 Modules Mapped</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Canvas (White & Light Blue Theme) -->
+        <main class="main-wrapper">
+            <!-- Topbar Header -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <h2 id="view-title">Dashboard Overview</h2>
+                    <p id="view-subtitle">High-level metrics, enrollment data, and quick actions</p>
+                </div>
+                <div class="topbar-right">
+                    <div class="env-chip">
+                        <span class="chip-dot"></span>
+                        <span>Vanilla HTML / CSS / JS</span>
+                    </div>
+                    <div class="env-chip accent">
+                        <span>Zero External Frameworks</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notifications Banner (For meaningful user alerts) -->
+            <div id="toast-container" class="toast-container"></div>
+
+            <div class="content-body">
+                <!-- ================= PAGE 1: DASHBOARD ================= -->
+                <section id="page-dashboard" class="page-view active">
+                    <!-- Stat Cards Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap blue">👨‍🎓</div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Students</span>
+                                <h3 class="stat-value" id="dash-total-students">8</h3>
+                                <span class="stat-sub text-success">↑ Active enrolled</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap indigo">📚</div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Courses</span>
+                                <h3 class="stat-value" id="dash-total-courses">6</h3>
+                                <span class="stat-sub">Across 3 departments</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap emerald">📝</div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Enrollments</span>
+                                <h3 class="stat-value" id="dash-total-enrollments">14</h3>
+                                <span class="stat-sub text-primary">All semester active</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap amber">🪑</div>
+                            <div class="stat-details">
+                                <span class="stat-title">Available Seats</span>
+                                <h3 class="stat-value" id="dash-available-seats">166</h3>
+                                <span class="stat-sub text-muted">Out of 180 total</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Welcome Banner -->
+                    <div class="dashboard-banner">
+                        <div class="banner-content">
+                            <h3>CampusMate System Console</h3>
+                            <p>An interactive Core Java demonstration platform showcasing object-oriented principles, concurrency synchronization, data structures, and functional streams. Use the navigation sidebar to test each laboratory experiment module.</p>
+                        </div>
+                        <div class="banner-actions">
+                            <button class="btn btn-primary" onclick="navigateToPage('page-students')">Register Student</button>
+                            <button class="btn btn-secondary" onclick="navigateToPage('page-courses')">View Courses</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Students Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Recent Student Records</h3>
+                                <p class="card-subtitle">Latest enrolled students across various academic branches</p>
+                            </div>
+                            <button class="btn btn-outline btn-sm" onclick="navigateToPage('page-students')">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Full Name</th>
+                                        <th>Email Address</th>
+                                        <th>Enrolled Course</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-recent-students-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 2: STUDENTS ================= -->
+                <section id="page-students" class="page-view">
+                    <div class="grid-2-cols">
+                        <!-- Student Registration Form -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Student Registration</h3>
+                                    <p class="card-subtitle">Add a new student record (Class & Object instantiation)</p>
+                                </div>
+                            </div>
+                            <form id="student-form" class="form-vertical" onsubmit="handleStudentSubmit(event)">
+                                <div class="form-group">
+                                    <label for="stu-id">Student ID <span class="required">*</span></label>
+                                    <input type="text" id="stu-id" class="form-control" placeholder="e.g. STU-109" required>
+                                    <small class="form-help">Format: STU-XXX (Must be unique)</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="stu-name">Full Name <span class="required">*</span></label>
+                                    <input type="text" id="stu-name" class="form-control" placeholder="e.g. Aditi Sharma" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="stu-email">Email Address <span class="required">*</span></label>
+                                    <input type="email" id="stu-email" class="form-control" placeholder="e.g. aditi@campus.edu" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="stu-course">Select Course <span class="required">*</span></label>
+                                    <select id="stu-course" class="form-control" required>
+                                        <option value="" disabled selected>-- Choose Course --</option>
+                                        <option value="CS101 - Data Structures">CS101 - Data Structures (Core)</option>
+                                        <option value="CS102 - Java Programming">CS102 - Java Programming (Core)</option>
+                                        <option value="CS103 - Database Systems">CS103 - Database Systems (Core)</option>
+                                        <option value="AI201 - Artificial Intelligence">AI201 - Artificial Intelligence (Elective)</option>
+                                        <option value="CS104L - Java Lab Workshop">CS104L - Java Lab Workshop (Lab)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Register Student</button>
+                                    <button type="button" class="btn btn-secondary" onclick="resetStudentForm()">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Student List & Quick Filter -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Registered Students</h3>
+                                    <p class="card-subtitle">Active student instances stored in the directory</p>
+                                </div>
+                                <div class="search-box">
+                                    <input type="text" id="student-search-input" class="form-control form-control-sm" placeholder="Search by name or ID..." oninput="handleStudentSearch()">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Course</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="student-list-tbody">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 3: COURSES ================= -->
+                <section id="page-courses" class="page-view">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">University Course Catalog</h3>
+                                <p class="card-subtitle">Demonstrates Inheritance & Polymorphism (CoreCourse, ElectiveCourse, LabCourse)</p>
+                            </div>
+                            <div class="catalog-filters">
+                                <button class="filter-pill active" onclick="filterCourses('ALL', this)">All</button>
+                                <button class="filter-pill" onclick="filterCourses('Core', this)">Core</button>
+                                <button class="filter-pill" onclick="filterCourses('Elective', this)">Elective</button>
+                                <button class="filter-pill" onclick="filterCourses('Lab', this)">Lab</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course ID</th>
+                                        <th>Course Name</th>
+                                        <th>Type</th>
+                                        <th>Instructor</th>
+                                        <th>Total Seats</th>
+                                        <th>Available Seats</th>
+                                        <th>Enrollment Bar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="courses-table-tbody">
+                                    <!-- Rendered dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 4: SCIENTIFIC CALCULATOR ================= -->
+                <section id="page-calculator" class="page-view">
+                    <div class="grid-calc-layout">
+                        <!-- Interactive Calculator -->
+                        <div class="card calc-container">
+                            <div class="calc-header">
+                                <h3 class="card-title">Scientific Calculator</h3>
+                                <span class="calc-badge">Method Overloading Demo</span>
+                            </div>
+                            
+                            <!-- Display -->
+                            <div class="calc-display-box">
+                                <div class="calc-history" id="calc-history">0</div>
+                                <div class="calc-current" id="calc-current">0</div>
+                            </div>
+
+                            <!-- Keypad -->
+                            <div class="calc-keypad">
+                                <!-- Scientific Row 1 -->
+                                <button class="calc-btn fn-btn" onclick="calcScientific('sin')">sin</button>
+                                <button class="calc-btn fn-btn" onclick="calcScientific('cos')">cos</button>
+                                <button class="calc-btn fn-btn" onclick="calcScientific('tan')">tan</button>
+                                <button class="calc-btn fn-btn" onclick="calcScientific('sqrt')">√x</button>
+                                <button class="calc-btn fn-btn" onclick="calcScientific('sq')">x²</button>
+
+                                <!-- Scientific Row 2 -->
+                                <button class="calc-btn fn-btn" onclick="calcScientific('log')">log</button>
+                                <button class="calc-btn fn-btn" onclick="calcScientific('inv')">1/x</button>
+                                <button class="calc-btn fn-btn" onclick="calcScientific('pow')">xʸ</button>
+                                <button class="calc-btn clear-btn" onclick="calcClear()">C</button>
+                                <button class="calc-btn fn-btn" onclick="calcBackspace()">⌫</button>
+
+                                <!-- Standard Keypad Row 1 -->
+                                <button class="calc-btn num-btn" onclick="calcInput('7')">7</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('8')">8</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('9')">9</button>
+                                <button class="calc-btn op-btn" onclick="calcOp('/')">÷</button>
+                                <button class="calc-btn op-btn" onclick="calcOp('%')">%</button>
+
+                                <!-- Standard Keypad Row 2 -->
+                                <button class="calc-btn num-btn" onclick="calcInput('4')">4</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('5')">5</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('6')">6</button>
+                                <button class="calc-btn op-btn" onclick="calcOp('*')">×</button>
+                                <button class="calc-btn fn-btn" onclick="calcInput('(')">(</button>
+
+                                <!-- Standard Keypad Row 3 -->
+                                <button class="calc-btn num-btn" onclick="calcInput('1')">1</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('2')">2</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('3')">3</button>
+                                <button class="calc-btn op-btn" onclick="calcOp('-')">−</button>
+                                <button class="calc-btn fn-btn" onclick="calcInput(')')">)</button>
+
+                                <!-- Standard Keypad Row 4 -->
+                                <button class="calc-btn num-btn" onclick="calcInput('0')">0</button>
+                                <button class="calc-btn num-btn" onclick="calcInput('.')">.</button>
+                                <button class="calc-btn num-btn" onclick="calcScientific('pi')">π</button>
+                                <button class="calc-btn op-btn" onclick="calcOp('+')">+</button>
+                                <button class="calc-btn equals-btn" onclick="calcEquals()">=</button>
+                            </div>
+                        </div>
+
+                        <!-- Java Method Overloading & Matrix Calculations Panel -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Java Method Overloading & Matrix Addition</h3>
+                                    <p class="card-subtitle">Connected directly to <code>com.campusmate.calculator.ScientificCalculator</code></p>
+                                </div>
+                                <span class="badge badge-success" id="calc-backend-status">Java Connected</span>
+                            </div>
+
+                            <div class="info-content">
+                                <!-- Matrix Addition Sub-Section -->
+                                <div class="matrix-calc-box">
+                                    <h4 class="subhead">Overload 4: Matrix Addition <code>calculate(int[][], int[][])</code></h4>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="mat-a-input">Matrix A (Rows by semicolon, cells by comma):</label>
+                                            <input type="text" id="mat-a-input" class="form-control code-font" value="1,2;3,4" placeholder="e.g. 1,2;3,4">
+                                            <small class="form-help">2x2: <code>1,2;3,4</code></small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="mat-b-input">Matrix B (Must have identical dimensions):</label>
+                                            <input type="text" id="mat-b-input" class="form-control code-font" value="5,6;7,8" placeholder="e.g. 5,6;7,8">
+                                            <small class="form-help">2x2: <code>5,6;7,8</code></small>
+                                        </div>
+                                    </div>
+                                    <div class="btn-cluster mt-2">
+                                        <button class="btn btn-primary btn-sm" onclick="runMatrixAddition()">Compute calculate(A, B)</button>
+                                        <button class="btn btn-danger btn-sm" onclick="testInvalidMatrixDimension()">Test Dimension Mismatch (2x3 + 2x2)</button>
+                                        <button class="btn btn-secondary btn-sm" onclick="testInvalidLogarithm()">Test Log(-10) Validation</button>
+                                    </div>
+
+                                    <div class="matrix-result-display mt-3" id="matrix-result-box">
+                                        <div class="term-line info">[STATUS] Ready. Matrix A + Matrix B = [[6, 8], [10, 12]]</div>
+                                    </div>
+                                </div>
+
+                                <div class="code-preview-box">
+<pre><code><span class="code-keyword">public class</span> <span class="code-class">ScientificCalculator</span> {
+    <span class="code-comment">// 1. Integer Overload: calculate(int, int, String)</span>
+    <span class="code-keyword">public int</span> calculate(<span class="code-keyword">int</span> a, <span class="code-keyword">int</span> b, <span class="code-class">String</span> op) { ... }
+
+    <span class="code-comment">// 2. Trigonometric Overload: calculate(String, double)</span>
+    <span class="code-keyword">public double</span> calculate(<span class="code-class">String</span> op, <span class="code-keyword">double</span> angleInDegrees) { ... }
+
+    <span class="code-comment">// 3. Logarithmic Overload: calculate(double, String)</span>
+    <span class="code-keyword">public double</span> calculate(<span class="code-keyword">double</span> value, <span class="code-class">String</span> logType) { ... }
+
+    <span class="code-comment">// 4. Matrix Addition Overload: calculate(int[][], int[][])</span>
+    <span class="code-keyword">public int</span>[][] calculate(<span class="code-keyword">int</span>[][] matrixA, <span class="code-keyword">int</span>[][] matrixB) { ... }
+}</code></pre>
+                                </div>
+                                <div class="concept-callout">
+                                    💡 <strong>How Java Dispatches:</strong> The compiler checks the parameter count, types, and sequence at compile-time to bind the precise matching method signature.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 5: SMART DEVICES ================= -->
+                <section id="page-devices" class="page-view">
+                    <div class="device-module-header">
+                        <div>
+                            <h3 class="section-title">Smart Campus IoT Simulator</h3>
+                            <p class="text-secondary">Demonstrates Java <code>interface</code> contracts (e.g., <code>Controllable</code>, <code>PowerConsumer</code>) implemented by diverse smart appliances.</p>
+                        </div>
+                    </div>
+
+                    <div class="devices-grid">
+                        <!-- Device 1: Smart TV -->
+                        <div class="device-card" id="card-smart-tv">
+                            <div class="device-top">
+                                <div class="device-avatar tv">📺</div>
+                                <div class="device-meta">
+                                    <h4>Smart TV (Seminar Hall)</h4>
+                                    <span class="device-type">Multimedia Device</span>
+                                </div>
+                                <div class="power-status-badge off" id="status-badge-tv">OFF</div>
+                            </div>
+                            <div class="device-body">
+                                <div class="device-stat-row">
+                                    <span>Power State:</span>
+                                    <strong id="tv-state-text">Powered Off</strong>
+                                </div>
+                                <div class="device-stat-row">
+                                    <span>Channel / Input:</span>
+                                    <span id="tv-channel-text">HDMI 1 (Laptop)</span>
+                                </div>
+                                <div class="device-stat-row">
+                                    <span>Energy Draw:</span>
+                                    <span id="tv-power-draw">0 Watts</span>
+                                </div>
+                            </div>
+                            <div class="device-actions">
+                                <button class="btn btn-sm btn-success" onclick="toggleDevice('tv', true)">Power On</button>
+                                <button class="btn btn-sm btn-danger" onclick="toggleDevice('tv', false)">Power Off</button>
+                                <button class="btn btn-sm btn-outline" onclick="showDeviceStatus('tv')">Status</button>
+                            </div>
+                            <div class="device-controls">
+                                <button class="btn btn-xs btn-secondary" onclick="interactDevice('tv', 'ch_up')">Next Input</button>
+                                <button class="btn btn-xs btn-secondary" onclick="interactDevice('tv', 'vol_up')">Vol +</button>
+                            </div>
+                        </div>
+
+                        <!-- Device 2: Smart Fridge -->
+                        <div class="device-card" id="card-smart-fridge">
+                            <div class="device-top">
+                                <div class="device-avatar fridge">🧊</div>
+                                <div class="device-meta">
+                                    <h4>Smart Fridge (Cafeteria)</h4>
+                                    <span class="device-type">Cooling Appliance</span>
+                                </div>
+                                <div class="power-status-badge on" id="status-badge-fridge">ON</div>
+                            </div>
+                            <div class="device-body">
+                                <div class="device-stat-row">
+                                    <span>Power State:</span>
+                                    <strong id="fridge-state-text">Powered On</strong>
+                                </div>
+                                <div class="device-stat-row">
+                                    <span>Current Temp:</span>
+                                    <span id="fridge-temp-text">3 °C (Eco Mode)</span>
+                                </div>
+                                <div class="device-stat-row">
+                                    <span>Energy Draw:</span>
+                                    <span id="fridge-power-draw">120 Watts</span>
+                                </div>
+                            </div>
+                            <div class="device-actions">
+                                <button class="btn btn-sm btn-success" onclick="toggleDevice('fridge', true)">Power On</button>
+                                <button class="btn btn-sm btn-danger" onclick="toggleDevice('fridge', false)">Power Off</button>
+                                <button class="btn btn-sm btn-outline" onclick="showDeviceStatus('fridge')">Status</button>
+                            </div>
+                            <div class="device-controls">
+                                <button class="btn btn-xs btn-secondary" onclick="interactDevice('fridge', 'cooler')">Cooler (-1°C)</button>
+                                <button class="btn btn-xs btn-secondary" onclick="interactDevice('fridge', 'warmer')">Warmer (+1°C)</button>
+                            </div>
+                        </div>
+
+                        <!-- Device 3: Smart AC -->
+                        <div class="device-card" id="card-smart-ac">
+                            <div class="device-top">
+                                <div class="device-avatar ac">❄️</div>
+                                <div class="device-meta">
+                                    <h4>Smart AC (Computer Lab)</h4>
+                                    <span class="device-type">Climate Controller</span>
+                                </div>
+                                <div class="power-status-badge on" id="status-badge-ac">ON</div>
+                            </div>
+                            <div class="device-body">
+                                <div class="device-stat-row">
+                                    <span>Power State:</span>
+                                    <strong id="ac-state-text">Powered On</strong>
+                                </div>
+                                <div class="device-stat-row">
+                                    <span>Set Temperature:</span>
+                                    <span id="ac-temp-text">22 °C (Cool)</span>
+                                </div>
+                                <div class="device-stat-row">
+                                    <span>Energy Draw:</span>
+                                    <span id="ac-power-draw">1450 Watts</span>
+                                </div>
+                            </div>
+                            <div class="device-actions">
+                                <button class="btn btn-sm btn-success" onclick="toggleDevice('ac', true)">Power On</button>
+                                <button class="btn btn-sm btn-danger" onclick="toggleDevice('ac', false)">Power Off</button>
+                                <button class="btn btn-sm btn-outline" onclick="showDeviceStatus('ac')">Status</button>
+                            </div>
+                            <div class="device-controls">
+                                <button class="btn btn-xs btn-secondary" onclick="interactDevice('ac', 'cooler')">Temp -</button>
+                                <button class="btn btn-xs btn-secondary" onclick="interactDevice('ac', 'warmer')">Temp +</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 6: MULTITHREADING ================= -->
+                <section id="page-multithreading" class="page-view">
+                    <div class="grid-2-cols">
+                        <!-- Controls Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Even & Odd Number Thread Generator</h3>
+                                    <p class="card-subtitle">Simulates two distinct threads running concurrently</p>
+                                </div>
+                            </div>
+                            <div class="thread-controls-form">
+                                <div class="form-group">
+                                    <label for="thread-limit">Maximum Number Count:</label>
+                                    <input type="number" id="thread-limit" class="form-control" value="10" min="4" max="50">
+                                    <small class="form-help">Threads will print up to this number (e.g. 10 or 20)</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="thread-speed">Thread Execution Delay (Simulated <code>Thread.sleep()</code>):</label>
+                                    <div class="range-wrap">
+                                        <input type="range" id="thread-speed" min="100" max="800" step="50" value="300" oninput="updateSpeedLabel(this.value)">
+                                        <span id="thread-speed-label" class="badge">300 ms</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button class="btn btn-primary" id="btn-start-threads" onclick="startThreadSimulation()">
+                                        ▶ Start Thread Execution
+                                    </button>
+                                    <button class="btn btn-secondary" id="btn-stop-threads" onclick="resetThreadSimulation()">
+                                        ↺ Reset Console
+                                    </button>
+                                </div>
+
+                                <div class="thread-badges-row">
+                                    <div class="thread-status-chip">
+                                        <span class="chip-label">Thread-Even:</span>
+                                        <span class="badge" id="badge-thread-even">NEW</span>
+                                    </div>
+                                    <div class="thread-status-chip">
+                                        <span class="chip-label">Thread-Odd:</span>
+                                        <span class="badge" id="badge-thread-odd">NEW</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Console Output Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Thread Output Terminal</h3>
+                                <button class="btn btn-outline btn-xs" onclick="clearThreadConsole()">Clear Logs</button>
+                            </div>
+                            <div class="terminal-window" id="thread-terminal">
+                                <div class="term-line system">[SYSTEM] Ready to demonstrate Multithreading.</div>
+                                <div class="term-line info">[INFO] Thread 1 handles Even numbers (2, 4, 6...).</div>
+                                <div class="term-line info">[INFO] Thread 2 handles Odd numbers (1, 3, 5...).</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 7: TRAIN RESERVATION ================= -->
+                <section id="page-reservation" class="page-view">
+                    <div class="grid-2-cols">
+                        <!-- Booking Form Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Train Ticket Reservation Desk</h3>
+                                    <p class="card-subtitle">Demonstrates Java <code>synchronized</code> keyword and Race Condition handling</p>
+                                </div>
+                            </div>
+                            <form id="train-booking-form" class="form-vertical" onsubmit="handleTrainBooking(event)">
+                                <div class="form-group">
+                                    <label for="passenger-name">Passenger Name <span class="required">*</span></label>
+                                    <input type="text" id="passenger-name" class="form-control" placeholder="e.g. Rohit Patil" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="passenger-age">Age <span class="required">*</span></label>
+                                    <input type="number" id="passenger-age" class="form-control" placeholder="e.g. 21" min="5" max="100" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="train-class">Travel Class</label>
+                                    <select id="train-class" class="form-control">
+                                        <option value="Sleeper Class (SL)">Sleeper Class (SL)</option>
+                                        <option value="AC 3 Tier (3A)">AC 3 Tier (3A)</option>
+                                        <option value="AC Chair Car (CC)">AC Chair Car (CC)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary" id="btn-book-ticket">Book Ticket</button>
+                                    <button type="button" class="btn btn-secondary" onclick="resetTrainSeats()">Reset Seats</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Available Tickets & Coach Seat Map Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Coach S-1 Seat Inventory</h3>
+                                    <p class="card-subtitle">Real-time synchronized ticket availability</p>
+                                </div>
+                                <div class="seat-legend">
+                                    <span class="legend-item"><span class="dot available"></span> Available</span>
+                                    <span class="legend-item"><span class="dot booked"></span> Booked</span>
+                                </div>
+                            </div>
+
+                            <div class="inventory-status-bar">
+                                <div class="inv-stat">Available Seats: <strong id="train-avail-count">6</strong> / 10</div>
+                                <div class="inv-stat">Waitlist Queue: <strong id="train-waitlist-count">0</strong></div>
+                            </div>
+
+                            <!-- Visual Seat Matrix -->
+                            <div class="seat-grid" id="seat-grid-container">
+                                <!-- Rendered dynamically via JS -->
+                            </div>
+
+                            <!-- Booking Log Table -->
+                            <h4 class="subhead mt-4">Confirmed Bookings & Waitlist</h4>
+                            <div class="table-responsive">
+                                <table class="data-table data-table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Ticket #</th>
+                                            <th>Passenger</th>
+                                            <th>Seat Allocated</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="train-bookings-tbody">
+                                        <!-- Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 8: COLLECTIONS ================= -->
+                <section id="page-collections" class="page-view">
+                    <div class="collections-tab-bar">
+                        <button class="coll-tab-btn active" onclick="switchCollTab('list', this)">1. List (ArrayList)</button>
+                        <button class="coll-tab-btn" onclick="switchCollTab('set', this)">2. Set (HashSet)</button>
+                        <button class="coll-tab-btn" onclick="switchCollTab('map', this)">3. Map (HashMap)</button>
+                        <button class="coll-tab-btn" onclick="switchCollTab('queue', this)">4. Queue (LinkedList FIFO)</button>
+                    </div>
+
+                    <!-- 1. List Demo -->
+                    <div id="coll-view-list" class="coll-view-card card active">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Java <code>List&lt;String&gt;</code> Demonstration</h3>
+                                <p class="card-subtitle">Ordered collection with duplicate elements and index-based access</p>
+                            </div>
+                        </div>
+                        <div class="coll-body-grid">
+                            <div class="coll-input-pane">
+                                <div class="form-group">
+                                    <label for="list-item-input">Student Admission Roll Entry:</label>
+                                    <div class="input-with-button">
+                                        <input type="text" id="list-item-input" class="form-control" placeholder="e.g. STU-110 (Vikram)">
+                                        <button class="btn btn-primary" onclick="addToList()">Add to List</button>
+                                    </div>
+                                </div>
+                                <div class="btn-cluster">
+                                    <button class="btn btn-outline btn-sm" onclick="clearList()">Clear All</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="addSampleToList()">Add Sample</button>
+                                </div>
+                            </div>
+                            <div class="coll-display-pane">
+                                <h4>Current List Elements:</h4>
+                                <ul class="list-display-box" id="list-render-box">
+                                    <!-- Dynamic list items -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Set Demo -->
+                    <div id="coll-view-set" class="coll-view-card card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Java <code>Set&lt;String&gt;</code> Demonstration</h3>
+                                <p class="card-subtitle">Unordered collection that strictly guarantees NO DUPLICATE elements</p>
+                            </div>
+                        </div>
+                        <div class="coll-body-grid">
+                            <div class="coll-input-pane">
+                                <div class="form-group">
+                                    <label for="set-item-input">Unique Skill Tag / Course Code:</label>
+                                    <div class="input-with-button">
+                                        <input type="text" id="set-item-input" class="form-control" placeholder="e.g. Java, Python, SQL">
+                                        <button class="btn btn-primary" onclick="addToSet()">Add to Set</button>
+                                    </div>
+                                </div>
+                                <small class="form-help">Try adding "Java" twice to see duplicate rejection.</small>
+                            </div>
+                            <div class="coll-display-pane">
+                                <h4>Current Set Elements (Unique):</h4>
+                                <div class="tags-cloud" id="set-render-box">
+                                    <!-- Dynamic set pills -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Map Demo -->
+                    <div id="coll-view-map" class="coll-view-card card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Java <code>Map&lt;String, String&gt;</code> Demonstration</h3>
+                                <p class="card-subtitle">Key-Value pairs providing rapid O(1) key lookups</p>
+                            </div>
+                        </div>
+                        <div class="coll-body-grid">
+                            <div class="coll-input-pane">
+                                <div class="form-row-2">
+                                    <div class="form-group">
+                                        <label for="map-key-input">Key (Roll No):</label>
+                                        <input type="text" id="map-key-input" class="form-control" placeholder="e.g. STU-101">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="map-val-input">Value (Grade):</label>
+                                        <input type="text" id="map-val-input" class="form-control" placeholder="e.g. Grade A+">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" onclick="putInMap()">Put in Map (Key -> Value)</button>
+                            </div>
+                            <div class="coll-display-pane">
+                                <h4>Current Map Entries:</h4>
+                                <div class="table-responsive">
+                                    <table class="data-table data-table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Key</th>
+                                                <th>Value</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="map-render-tbody">
+                                            <!-- Dynamic map entries -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Queue Demo -->
+                    <div id="coll-view-queue" class="coll-view-card card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Java <code>Queue&lt;String&gt;</code> Demonstration (FIFO)</h3>
+                                <p class="card-subtitle">First-In-First-Out line for student helpdesk tickets</p>
+                            </div>
+                        </div>
+                        <div class="coll-body-grid">
+                            <div class="coll-input-pane">
+                                <div class="form-group">
+                                    <label for="queue-item-input">Student Inquiry Ticket:</label>
+                                    <div class="input-with-button">
+                                        <input type="text" id="queue-item-input" class="form-control" placeholder="e.g. Ticket #402 - Fees Inquiry">
+                                        <button class="btn btn-primary" onclick="enqueueItem()">Offer (Enqueue)</button>
+                                    </div>
+                                </div>
+                                <div class="btn-cluster">
+                                    <button class="btn btn-success" onclick="dequeueItem()">Poll (Serve Front)</button>
+                                    <button class="btn btn-outline" onclick="peekQueue()">Peek (Inspect Front)</button>
+                                </div>
+                            </div>
+                            <div class="coll-display-pane">
+                                <h4>Current FIFO Queue (Front ➔ Rear):</h4>
+                                <div class="queue-track" id="queue-render-box">
+                                    <!-- Dynamic queue cards -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 9: EXCEPTION HANDLING ================= -->
+                <section id="page-exceptions" class="page-view">
+                    <div class="grid-2-cols">
+                        <!-- Interactive Student Enrollment Exception Form -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Student Course Enrollment Workflow</h3>
+                                    <p class="card-subtitle">Experiment 9: <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code>, and Custom Exceptions</p>
+                                </div>
+                            </div>
+                            <form id="exception-demo-form" class="form-vertical" onsubmit="handleExceptionValidation(event)">
+                                <div class="form-group">
+                                    <label for="ex-student-id">Student ID:</label>
+                                    <input type="text" id="ex-student-id" class="form-control" placeholder="e.g. STU-101 (Valid) or STU-999 (Invalid)" value="STU-101">
+                                    <small class="form-help">Throws <code>StudentNotFoundException</code> if ID is not registered.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ex-course-id">Select Target Course:</label>
+                                    <select id="ex-course-id" class="form-control">
+                                        <option value="CS102">CS102 — Core Java Programming (Open Seats Available)</option>
+                                        <option value="AI201L">AI201L — Advanced AI Lab Workshop (0 Available / FULL)</option>
+                                    </select>
+                                    <small class="form-help">Throws <code>CourseFullException</code> if course has 0 available seats.</small>
+                                </div>
+
+                                <div class="form-actions" style="display:flex; flex-wrap:wrap; gap:8px;">
+                                    <button type="submit" class="btn btn-primary">Enroll with Try-Catch-Finally</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="setExceptionPreset('success')">Preset: Valid (STU-101)</button>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="setExceptionPreset('not_found')">Preset: StudentNotFound (STU-999)</button>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="setExceptionPreset('full')">Preset: CourseFull (AI201L)</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="setExceptionPreset('invalid')">Preset: Blank Input</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Try-Catch-Finally Execution Visualizer -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Try-Catch-Finally Execution Flow</h3>
+                                <p class="card-subtitle">Transactional safety: Failed operations never alter available seats</p>
+                            </div>
+                            <div class="flow-container">
+                                <!-- Try Step -->
+                                <div class="flow-step" id="flow-try">
+                                    <div class="step-badge">1. TRY BLOCK</div>
+                                    <div class="step-text" id="flow-try-text">Initiates enrollment request in Core Java EnrollmentService.</div>
+                                </div>
+                                <div class="flow-arrow">↓</div>
+
+                                <!-- Catch / Success Step -->
+                                <div class="flow-step" id="flow-catch">
+                                    <div class="step-badge">2. CATCH / STATUS</div>
+                                    <div class="step-text" id="flow-result-text">Awaiting enrollment submission...</div>
+                                </div>
+                                <div class="flow-arrow">↓</div>
+
+                                <!-- Finally Step -->
+                                <div class="flow-step" id="flow-finally">
+                                    <div class="step-badge">3. FINALLY BLOCK (ALWAYS EXECUTES)</div>
+                                    <div class="step-text" id="flow-finally-text">Audits seats and guarantees cleanup regardless of outcome.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 10: STREAM API ================= -->
+                <section id="page-streams" class="page-view">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Student Dataset & Stream Pipeline</h3>
+                                <p class="card-subtitle">Declarative processing using <code>filter()</code>, <code>map()</code>, <code>sorted()</code>, and <code>collect()</code></p>
+                            </div>
+                            <div class="active-pipeline-chip">
+                                <span>Active Pipeline:</span>
+                                <code id="active-pipeline-code">students.stream()</code>
+                            </div>
+                        </div>
+
+                        <!-- Stream Action Buttons -->
+                        <div class="stream-btn-toolbar" style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <button class="btn btn-outline" onclick="applyStreamFilterMarks()">🔍 Filter: Marks ≥ 85 (filter)</button>
+                            <button class="btn btn-outline" onclick="applyStreamSortMarks()">📈 Sort: Highest Marks (sorted)</button>
+                            <button class="btn btn-outline" onclick="applyStreamExtractNames()">📋 Map: Names Only (map)</button>
+                            <button class="btn btn-outline" onclick="applyStreamMapUpper()">🔤 Map: UPPERCASE (map)</button>
+                            <button class="btn btn-outline" onclick="applyStreamCountA()">🔢 Count: Starting with 'A' (count)</button>
+                            <button class="btn btn-outline" onclick="applyStreamFilterEven()">🔢 Filter: Even Numbers (filter)</button>
+                            <button class="btn btn-secondary" onclick="resetStreamData()">↺ Reset Dataset</button>
+                        </div>
+
+                        <!-- Stream Data Summary Metrics -->
+                        <div class="stream-stats-bar">
+                            <div class="stream-stat-item">Matching Records: <strong id="stream-count">8</strong></div>
+                            <div class="stream-stat-item">Average Marks: <strong id="stream-avg-cgpa">83.7</strong></div>
+                            <div class="stream-stat-item">Highest Marks: <strong id="stream-max-cgpa">96.0</strong></div>
+                        </div>
+
+                        <!-- Stream Custom Output Box for Primitive/String Results -->
+                        <div id="stream-custom-output" style="display:none; padding:12px; background:var(--bg-light, #f8fafc); border:1px solid #cbd5e1; border-radius:8px; margin-bottom:16px;">
+                            <h4 id="stream-custom-title" style="margin:0 0 8px 0; color:#0f172a;">Stream Result</h4>
+                            <div id="stream-custom-content" style="font-family:monospace; font-size:14px; color:#1e293b;"></div>
+                        </div>
+
+                        <div class="table-responsive" id="stream-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Full Name</th>
+                                        <th>Course / Department</th>
+                                        <th>Marks</th>
+                                        <th>Grade Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stream-table-tbody">
+                                    <!-- Rendered dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= PAGE 11: RESUME PROCESSOR ================= -->
+                <section id="page-resume" class="page-view">
+                    <div class="grid-2-cols">
+                        <!-- Upload & Input Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Resume File Ingestion</h3>
+                                    <p class="card-subtitle">Java File I/O (<code>FileReader</code>, <code>BufferedReader</code>, <code>FileWriter</code>)</p>
+                                </div>
+                            </div>
+
+                            <!-- File Dropper / Input -->
+                            <div class="file-drop-zone" id="file-drop-zone" onclick="document.getElementById('resume-file-input').click()">
+                                <div class="drop-icon">📁</div>
+                                <h4>Click or Drag & Drop a Resume File</h4>
+                                <p class="text-muted">Supports .txt or .md plain text resumes</p>
+                                <input type="file" id="resume-file-input" accept=".txt,.md" style="display:none;" onchange="handleResumeFile(event)">
+                            </div>
+
+                            <div class="divider-text">OR PASTE RESUME TEXT DIRECTLY</div>
+
+                            <div class="form-group">
+                                <label for="raw-resume-text">Raw Resume Content:</label>
+                                <textarea id="raw-resume-text" class="form-control code-font" rows="8" placeholder="Paste student resume details here..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-primary" onclick="processResumeText()">Parse & Process Resume</button>
+                                <button class="btn btn-secondary" onclick="loadSampleResume()">Load Sample Resume</button>
+                            </div>
+                        </div>
+
+                        <!-- Parsed Output Preview Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Parsed Resume Summary</h3>
+                                    <p class="card-subtitle">Structured extraction results</p>
+                                </div>
+                                <span class="badge" id="resume-status-badge">Waiting for Input</span>
+                            </div>
+
+                            <!-- Metrics Strip -->
+                            <div class="resume-metrics-grid">
+                                <div class="metric-box">
+                                    <span class="metric-val" id="res-char-count">0</span>
+                                    <span class="metric-lbl">Characters</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-val" id="res-word-count">0</span>
+                                    <span class="metric-lbl">Words</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-val" id="res-line-count">0</span>
+                                    <span class="metric-lbl">Lines</span>
+                                </div>
+                            </div>
+
+                            <div class="parsed-preview-box" id="parsed-preview-content">
+                                <p class="text-muted">No resume processed yet. Upload a .txt file or click "Load Sample Resume" to preview the parsing logic.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vanilla JavaScript Controller -->
+    <script src="js/app.js"></script>
+</body>
+</html>
